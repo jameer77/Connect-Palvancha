@@ -1,0 +1,129 @@
+import React, { useMemo, useState } from "react";
+import { MapPin, Phone, Mail, Search, Calendar, HeartHandshake, GraduationCap, Hospital, ShoppingBag, UtensilsCrossed, Film, Building2, ShieldCheck, Newspaper, Wrench, Siren, Globe2, Images } from "lucide-react";
+
+const sampleEvents = [
+  { date: "2025-09-01", title: "Ganesh Chaturthi Celebration", where: "Sri Vinayaka Temple", tag: "festival" },
+  { date: "2025-09-12", title: "Job Fair – IT & Core", where: "Town Hall Ground", tag: "jobs" },
+  { date: "2025-10-05", title: "Blood Donation Camp", where: "Govt. Hospital", tag: "health" },
+];
+
+const sampleServices = [
+  { name: "Electrician", phone: "+91 90000 11111" },
+  { name: "Plumber", phone: "+91 90000 22222" },
+  { name: "Mason", phone: "+91 90000 33333" },
+  { name: "Welder", phone: "+91 90000 44444" },
+  { name: "Gardener", phone: "+91 90000 55555" },
+];
+
+const sampleGovt = [
+  { name: "Revenue / MRO", link: "#" },
+  { name: "Municipality", link: "#" },
+  { name: "Electricity (TSNPDCL)", link: "#" },
+  { name: "Water Works", link: "#" },
+];
+
+const i18n = {
+  en: {
+    siteName: "Connect Palvancha",
+    tagline: "Where our roots stay alive, Connect Palvancha",
+    searchPlaceholder: "Search places, services, schools…",
+    nav: {
+      about: "About",
+      news: "News & Events",
+      education: "Education",
+      hospitals: "Hospitals",
+      entertainment: "Entertainment",
+      food: "Food",
+      shopping: "Shopping",
+      emergency: "Emergency",
+      services: "Local Services",
+      govt: "Govt. Services",
+      gallery: "Photos & Videos",
+      contact: "Contact / Submit",
+    },
+    about: {
+      title: "About Palvancha",
+      body:
+        "Palvancha is our vibrant hometown—rich with culture, education centers, industries, and green spaces. This site is a community hub to discover what's happening and to help each other.",
+    },
+    news: { title: "Latest News & Events" },
+    quick: { title: "Explore Sections" },
+    education: { title: "Education" },
+    hospitals: { title: "Hospitals & Healthcare" },
+    entertainment: { title: "Entertainment" },
+    food: { title: "Food" },
+    shopping: { title: "Shopping" },
+    emergency: { title: "Emergency Contacts" },
+    services: { title: "Local Services (Find a pro)" },
+    govt: { title: "Government Services" },
+    gallery: { title: "Photos & Videos" },
+    contact: {
+      title: "Contact / Submit an Event",
+      desc: "Have news, a service listing, or an event? Fill this form and the admin will review.",
+      name: "Your Name",
+      email: "Email",
+      phone: "Phone",
+      type: "Type",
+      types: ["Event", "News", "Service", "General"],
+      message: "Message / Details",
+      submit: "Send",
+    },
+    footer: {
+      made: "Where our roots stay alive, Connect Palvancha"
+    },
+  }
+};
+
+const Section = ({ id, icon: Icon, title, children }) => (
+  <section id={id} className="scroll-mt-24 py-12">
+    <div className="mx-auto max-w-6xl px-4">
+      <div className="flex items-center gap-3 mb-6">
+        <Icon className="w-6 h-6" />
+        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+      </div>
+      <div className="grid gap-6">{children}</div>
+    </div>
+  </section>
+);
+
+export default function App() {
+  const [lang, setLang] = useState("en");
+  const t = useMemo(() => i18n[lang], [lang]);
+  const [query, setQuery] = useState("");
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
+      <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
+          <a href="#top" className="flex items-center gap-2 font-semibold text-lg">
+            <img src="/logo-connect-palvancha.png" alt="Connect Palvancha" className="w-8 h-8 rounded-full border" />
+            {t.siteName}
+          </a>
+          <div className="flex items-center gap-2">
+            <button onClick={() => setLang(lang === "en" ? "te" : "en")} className="rounded-xl border px-3 py-1 text-sm">
+              {lang === "en" ? "తెలుగు" : "EN"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section id="top" className="relative">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight">{t.siteName}</h1>
+          <p className="mt-3 text-lg text-gray-600">{t.tagline}</p>
+          <div className="mt-6 flex items-center gap-3">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.searchPlaceholder}
+                className="w-full rounded-2xl border pl-10 pr-4 py-3 focus:outline-none focus:ring-2"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
